@@ -1,3 +1,6 @@
 snakeviz
 fastapi
 pydantic
+cprofiling
+Locust
+prometheus-fastapi-instrumentator

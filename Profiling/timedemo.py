@@ -1,4 +1,3 @@
-
 # we are finding response time of the each API
 
 import time
