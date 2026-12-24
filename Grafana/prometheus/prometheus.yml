@@ -1,0 +1,18 @@
+
+# Global configuration for Prometheus
+global:
+  # Prometheus will scrape (collect) metrics from targets
+  # at an interval of every 15 seconds.
+  scrape_interval: 15s
+
+# Configuration for scraping metrics from different targets.
+scrape_configs:
+  # Defines a scraping job named "fastapi_app".
+  - job_name: "fastapi_app"
+
+    # Specifies the static targets that Prometheus will monitor.
+    static_configs:
+      # The FastAPI application is accessible at port 8000
+      # through the Docker service/container name "fastapi".
+      - targets: ["fastapi:8000"]
+
