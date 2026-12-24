@@ -1,0 +1,46 @@
+
+# Docker Compose configuration version
+version: "3.8"
+
+# Define the services (containers) required for the application
+services:
+
+  # FastAPI application service
+  fastapi:
+    # Build the Docker image using the Dockerfile in the current directory
+    build: .
+
+    # Map port 8000 of the host machine to port 8000 inside the container
+    ports:
+      - "8000:8000"
+
+    # Connect FastAPI to the monitoring network
+    networks:
+      - monitoring
+
+  # Prometheus monitoring service
+  prometheus:
+    # Use the official Prometheus Docker image
+    image: prom/prometheus
+
+    # Map port 9090 of the host machine to port 9090 inside the container
+    ports:
+      - "9090:9090"
+
+    # Mount the local Prometheus configuration file
+    # into the container at the specified location
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+
+    # Specify the configuration file Prometheus should use
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+
+    # Connect Prometheus to the monitoring network
+    networks:
+      - monitoring
+
+# Define a custom network for communication between containers
+networks:
+  monitoring:
+    driver: bridge
